@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Design Clava — Digital Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0b0b0f;
+    --ink-soft: #3a3a4a;
+    --ink-muted: #7a7a90;
+    --paper: #f5f4f0;
+    --white: #ffffff;
+    --accent: #c8f53a;
+    --accent-dark: #a8d920;
+    --accent2: #ff5c35;
+    --border: rgba(11,11,15,0.1);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(245,244,240,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.35rem; font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; color: var(--ink);
+  }
+  .nav-logo span {
+    display: inline-block;
+    background: var(--ink); color: var(--accent);
+    padding: 2px 7px; border-radius: 4px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2.2rem; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--ink-soft);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--accent) !important;
+    padding: 0.55rem 1.3rem; border-radius: 50px;
+    font-weight: 600 !important; font-size: 0.88rem !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: #222 !important; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: var(--paper); border-bottom: 1px solid var(--border);
+    flex-direction: column; padding: 1.5rem 5vw 2rem; gap: 1.2rem;
+  }
+  .mobile-menu a { font-size: 1.1rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .mobile-menu.open { display: flex; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    padding: 9rem 5vw 5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 50%, rgba(200,245,58,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,92,53,0.1) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 500; color: var(--ink-soft);
+    margin-bottom: 2rem; letter-spacing: 0.04em;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--accent-dark); border-radius: 50%; }
+  .hero-headline {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.04em; color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em {
+    font-style: normal;
+    background: var(--accent); color: var(--ink);
+    padding: 0 8px; border-radius: 6px;
+    display: inline-block;
+  }
+  .hero-sub {
+    font-size: 1.08rem; color: var(--ink-soft); line-height: 1.75;
+    max-width: 480px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--accent);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s, background 0.2s;
+    border: none; cursor: pointer; font-family: var(--sans);
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: #1a1a25; }
+  .btn-secondary {
+    color: var(--ink); font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 10px; }
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card-stack { position: relative; width: 100%; max-width: 420px; }
+  .hcard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hcard-back {
+    position: absolute; top: -20px; left: 14px; right: -14px;
+    background: var(--accent); border-radius: var(--radius);
+    height: 100%; z-index: -1; opacity: 0.7;
+  }
+  .hcard-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+  .hcard-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--ink); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .hcard-status { background: rgba(200,245,58,0.2); color: #4a7a00; border-radius: 50px; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; }
+  .hcard-title { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .hcard-meta { font-size: 0.82rem; color: var(--ink-muted); }
+  .hcard-bar { height: 6px; background: rgba(11,11,15,0.08); border-radius: 3px; margin: 1.2rem 0 0.4rem; overflow: hidden; }
+  .hcard-fill { height: 100%; background: var(--ink); border-radius: 3px; width: 72%; }
+  .hcard-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-muted); }
+  .floating-tag {
+    position: absolute; background: var(--white);
+    border: 1px solid var(--border); border-radius: 50px;
+    padding: 6px 14px; font-size: 0.78rem; font-weight: 500;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  }
+  .tag1 { top: -12px; right: -20px; }
+  .tag2 { bottom: 10px; left: -24px; }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: var(--display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; }
+  .stat-lbl { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--ink); padding: 0.85rem 0;
+  }
+  .marquee-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 22s linear infinite; }
+  .marquee-item {
+    font-family: var(--display); font-size: 0.9rem; font-weight: 600;
+    color: var(--paper); opacity: 0.6; padding: 0 2.5rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .marquee-item.accent { color: var(--accent); opacity: 1; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 20px; height: 2px; background: var(--accent-dark); border-radius: 1px; }
+  .section-title {
+    font-family: var(--display); font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.04em;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub { font-size: 1.05rem; color: var(--ink-soft); max-width: 520px; font-weight: 300; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--accent-dark); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .service-card.featured { background: var(--ink); color: var(--paper); }
+  .service-card.featured .s-title, .service-card.featured .s-num { color: var(--paper); }
+  .service-card.featured .s-desc { color: rgba(245,244,240,0.65); }
+  .service-card.featured .s-tag { background: rgba(200,245,58,0.15); color: var(--accent); }
+  .s-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+  .s-icon {
+    width: 50px; height: 50px; border-radius: 14px; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(11,11,15,0.07);
+  }
+  .service-card.featured .s-icon { background: rgba(200,245,58,0.12); }
+  .s-num { font-family: var(--display); font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.08em; }
+  .s-title { font-family: var(--display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .s-desc { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300; }
+  .s-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .s-tag {
+    background: rgba(11,11,15,0.06); border-radius: 50px;
+    font-size: 0.73rem; padding: 3px 10px; color: var(--ink-muted); font-weight: 500;
+  }
+
+  /* ── HOW WE WORK ── */
+  #process { background: var(--paper); }
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.8rem 0; border-bottom: 1px solid var(--border);
+    position: relative; cursor: default;
+    transition: background 0.2s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--display); font-size: 2.2rem; font-weight: 800;
+    color: rgba(11,11,15,0.08); line-height: 1; min-width: 48px; transition: color 0.25s;
+  }
+  .step:hover .step-num { color: var(--accent-dark); }
+  .step-body {}
+  .step-title { font-family: var(--display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .step-desc { font-size: 0.9rem; color: var(--ink-soft); font-weight: 300; line-height: 1.7; }
+  .process-visual {
+    background: var(--ink); border-radius: var(--radius);
+    padding: 2.5rem; color: var(--paper); position: sticky; top: 100px;
+  }
+  .pv-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,244,240,0.4); margin-bottom: 1.5rem; }
+  .pv-title { font-family: var(--display); font-size: 1.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; }
+  .pv-title em { font-style: normal; color: var(--accent); }
+  .pv-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .pv-metric { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1.1rem; }
+  .pv-metric-num { font-family: var(--display); font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .pv-metric-lbl { font-size: 0.78rem; color: rgba(245,244,240,0.5); margin-top: 3px; }
+
+  /* ── WORK / PORTFOLIO ── */
+  #work { background: var(--white); }
+  .work-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .work-card {
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); position: relative;
+    group: true; transition: transform 0.25s;
+  }
+  .work-card:hover { transform: translateY(-3px); }
+  .work-card:first-child { grid-column: span 2; }
+  .work-thumb {
+    aspect-ratio: 16/9; display: flex; align-items: flex-end;
+    padding: 1.5rem; position: relative; overflow: hidden;
+  }
+  .work-card:first-child .work-thumb { aspect-ratio: auto; min-height: 280px; }
+  .wt1 { background: linear-gradient(135deg, #0b0b0f 0%, #1e1e2e 60%, #2d2d1e 100%); }
+  .wt2 { background: linear-gradient(135deg, #1a0a04 0%, #4a1400 60%, #8b2800 100%); }
+  .wt3 { background: linear-gradient(135deg, #0a1a0a 0%, #0f3010 60%, #1a4a1a 100%); }
+  .wt4 { background: linear-gradient(135deg, #08101a 0%, #0d2040 60%, #142858 100%); }
+  .work-thumb-deco {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; opacity: 0.15;
+  }
+  .work-card:first-child .work-thumb-deco { font-size: 7rem; }
+  .work-info { position: relative; z-index: 1; }
+  .work-cat { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .work-name { font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--white); }
+  .work-card:first-child .work-name { font-size: 1.5rem; }
+  .work-body { padding: 1.2rem; }
+  .work-desc { font-size: 0.85rem; color: var(--ink-soft); font-weight: 300; line-height: 1.6; }
+  .work-tags { display: flex; gap: 6px; margin-top: 0.8rem; flex-wrap: wrap; }
+  .work-tag { background: rgba(11,11,15,0.05); border-radius: 50px; font-size: 0.72rem; padding: 3px 9px; color: var(--ink-muted); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--paper); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .tcard {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem;
+    transition: transform 0.25s;
+  }
+  .tcard:hover { transform: translateY(-3px); }
+  .tcard.big { grid-column: span 2; background: var(--ink); color: var(--paper); }
+  .tcard.big .t-quote { color: rgba(245,244,240,0.85); }
+  .tcard.big .t-name { color: var(--paper); }
+  .tcard.big .t-role { color: rgba(245,244,240,0.5); }
+  .t-stars { color: var(--accent-dark); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .t-quote { font-size: 1rem; line-height: 1.7; color: var(--ink-soft); font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+  .tcard.big .t-quote { font-size: 1.2rem; font-weight: 300; }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .av1 { background: rgba(200,245,58,0.2); color: #3a6000; }
+  .av2 { background: rgba(255,92,53,0.15); color: #8b2500; }
+  .av3 { background: rgba(11,11,15,0.08); color: var(--ink); }
+  .av4 { background: rgba(200,245,58,0.15); color: #3a6000; }
+  .t-name { font-weight: 600; font-size: 0.9rem; }
+  .t-role { font-size: 0.78rem; color: var(--ink-muted); margin-top: 1px; }
+
+  /* ── CTA SECTION ── */
+  #cta {
+    background: var(--ink); color: var(--paper);
+    text-align: center; padding: 7rem 5vw;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,245,58,0.12), transparent 60%);
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .cta-title {
+    font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 1.5rem;
+  }
+  .cta-sub { font-size: 1.05rem; color: rgba(245,244,240,0.6); font-weight: 300; margin-bottom: 3rem; }
+  .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-light {
+    background: var(--accent); color: var(--ink);
+    padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 700; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s; font-family: var(--sans); border: none; cursor: pointer;
+  }
+  .btn-light:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--paper);
+    border: 1px solid rgba(245,244,240,0.25);
+    padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, background 0.2s; font-family: var(--sans); cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: rgba(245,244,240,0.5); background: rgba(255,255,255,0.05); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,244,240,0.5);
+    padding: 3.5rem 5vw 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand { }
+  .footer-logo {
+    font-family: var(--display); font-size: 1.2rem; font-weight: 800;
+    color: var(--paper); letter-spacing: -0.03em; margin-bottom: 1rem; display: block;
+    text-decoration: none;
+  }
+  .footer-desc { font-size: 0.87rem; line-height: 1.7; max-width: 260px; font-weight: 300; }
+  .footer-col h4 { font-family: var(--display); font-size: 0.85rem; font-weight: 700; color: var(--paper); letter-spacing: 0.04em; margin-bottom: 1.1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { font-size: 0.85rem; color: rgba(245,244,240,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--paper); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.8rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-socials { display: flex; gap: 0.8rem; }
+  .social-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.15); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .work-card:first-child { grid-column: span 2; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .tcard.big { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 7rem; gap: 3rem; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-visual { display: none; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-card:first-child { grid-column: span 1; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .tcard.big { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-brand { grid-column: span 2; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: span 1; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    section { padding: 4rem 5vw; }
+  }
+
+  /* ── BRANDS STRIP ── */
+  .brands-wrap {
+    overflow: hidden; background: var(--white);
+    padding: 1.8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .brands-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 28s linear infinite; }
+  .brand-logo {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 3rem; opacity: 0.45; transition: opacity 0.3s;
+    cursor: default; user-select: none;
+  }
+  .brand-logo:hover { opacity: 0.85; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--ink); display: inline-flex; align-items: center;
+    justify-content: center; font-size: 1rem; flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: var(--display); font-size: 1rem; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--paper); }
+  .pricing-header { text-align: center; margin-bottom: 3.5rem; }
+  .pricing-header .section-label { justify-content: center; }
+  .pricing-header .section-sub { margin: 0 auto; text-align: center; }
+  .pricing-toggle {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 50px; padding: 6px 8px; margin: 1.8rem auto 0; display: flex; width: fit-content;
+  }
+  .toggle-btn {
+    padding: 7px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; border: none; background: transparent; color: var(--ink-muted);
+    font-family: var(--sans); transition: all 0.2s;
+  }
+  .toggle-btn.active { background: var(--ink); color: var(--accent); font-weight: 600; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
+  .pcard {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2.2rem; position: relative;
+    display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+  .pcard.popular {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+    transform: scale(1.03);
+  }
+  .pcard.popular:hover { transform: scale(1.03) translateY(-4px); }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: var(--ink);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 50px; white-space: nowrap;
+  }
+  .pcard-plan { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; }
+  .pcard.popular .pcard-plan { color: rgba(245,244,240,0.5); }
+  .pcard-price { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 0.4rem; }
+  .price-currency { font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1; padding-bottom: 6px; }
+  .price-amount { font-family: var(--display); font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .price-period { font-size: 0.85rem; color: var(--ink-muted); padding-bottom: 8px; }
+  .pcard.popular .price-period { color: rgba(245,244,240,0.5); }
+  .pcard-desc { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 1.8rem; font-weight: 300; line-height: 1.6; }
+  .pcard.popular .pcard-desc { color: rgba(245,244,240,0.6); }
+  .pcard-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+  .pcard.popular .pcard-divider { background: rgba(245,244,240,0.12); }
+  .pcard-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; margin-bottom: 2rem; }
+  .pcard-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--ink-soft); font-weight: 300; }
+  .pcard.popular .pcard-features li { color: rgba(245,244,240,0.75); }
+  .feat-check { width: 18px; height: 18px; border-radius: 50%; background: rgba(168,217,32,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .feat-check::after { content: '✓'; font-size: 0.65rem; font-weight: 700; color: var(--accent-dark); }
+  .pcard.popular .feat-check { background: rgba(200,245,58,0.15); }
+  .pcard.popular .feat-check::after { color: var(--accent); }
+  .feat-x { width: 18px; height: 18px; border-radius: 50%; background: rgba(11,11,15,0.05); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .feat-x::after { content: '✕'; font-size: 0.6rem; color: var(--ink-muted); }
+  .pcard-btn {
+    display: block; text-align: center; padding: 0.85rem;
+    border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; font-family: var(--sans);
+    transition: transform 0.15s, background 0.2s;
+    cursor: pointer; border: none;
+  }
+  .pcard-btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+  .pcard-btn-outline:hover { background: var(--paper); transform: translateY(-1px); }
+  .pcard-btn-filled { background: var(--accent); color: var(--ink); }
+  .pcard-btn-filled:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .pcard-btn-dark { background: rgba(255,255,255,0.1); color: var(--paper); border: 1px solid rgba(255,255,255,0.15); }
+  .pcard-btn-dark:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+  .pricing-note { text-align: center; margin-top: 2rem; font-size: 0.83rem; color: var(--ink-muted); }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } .pcard.popular { transform: scale(1); } .pcard.popular:hover { transform: translateY(-4px); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    Design<span>CLAVA</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#cta" class="nav-cta">Start a Project</a>
+  </div>
+  <div class="hamburger" id="menuBtn" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#process" onclick="toggleMenu()">Process</a>
+  <a href="#work" onclick="toggleMenu()">Work</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#cta" onclick="toggleMenu()" style="color:#0b0b0f; font-weight:700;">Start a Project →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-badge">Available for new projects in 2025</div>
+    <h1 class="hero-headline">
+      We craft digital<br>
+      <em>experiences</em><br>
+      that convert
+    </h1>
+    <p class="hero-sub">Design Clava builds high-performance websites, brands, and digital products for ambitious companies that want to stand out and grow.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Start Your Project →</a>
+      <a href="#work" class="btn-secondary">See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">120+</div>
+        <div class="stat-lbl">Projects delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-lbl">Client satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-lbl">Average rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="transition-delay:0.2s">
+    <div class="hero-card-stack">
+      <div class="hcard-back"></div>
+      <div class="hcard">
+        <div class="hcard-top">
+          <div class="hcard-icon">🎨</div>
+          <div class="hcard-status">● Live</div>
+        </div>
+        <div class="hcard-title">Brand Identity System</div>
+        <div class="hcard-meta">Clava Studio — Q1 2025</div>
+        <div class="hcard-bar"><div class="hcard-fill"></div></div>
+        <div class="hcard-label"><span>Progress</span><span>72%</span></div>
+      </div>
+      <div class="floating-tag tag1">✦ UX Design</div>
+      <div class="floating-tag tag2">🚀 +240% Traffic</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">UI/UX Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Motion Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Development</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Strategy</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">UI/UX Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Motion Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Development</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Strategy</span>
+    <span class="marquee-item accent">✦</span>
+  </div>
+</div>
+
+<!-- BRANDS STRIP -->
+<div class="brands-wrap">
+  <div class="brands-track">
+    <span class="brand-logo"><span class="brand-icon">⚡</span><span class="brand-name">Voltex</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#8b2800;">🛍</span><span class="brand-name">Arca</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#0f3010;">🌿</span><span class="brand-name">Verdant</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#0d2040;">🔷</span><span class="brand-name">Prism</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#3a1a6a;">✦</span><span class="brand-name">Nexara</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#6a1a1a;">🔥</span><span class="brand-name">Ignite</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#1a4a3a;">🌊</span><span class="brand-name">Tidal</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#4a3a00;">⭐</span><span class="brand-name">Aura Co.</span></span>
+    <span class="brand-logo"><span class="brand-icon">⚡</span><span class="brand-name">Voltex</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#8b2800;">🛍</span><span class="brand-name">Arca</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#0f3010;">🌿</span><span class="brand-name">Verdant</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#0d2040;">🔷</span><span class="brand-name">Prism</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#3a1a6a;">✦</span><span class="brand-name">Nexara</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#6a1a1a;">🔥</span><span class="brand-name">Ignite</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#1a4a3a;">🌊</span><span class="brand-name">Tidal</span></span>
+    <span class="brand-logo"><span class="brand-icon" style="background:#4a3a00;">⭐</span><span class="brand-name">Aura Co.</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Services built<br>for results</h2>
+    </div>
+    <p class="section-sub">Every project is a collaboration. We blend strategy, design, and technology to create work that actually moves the needle.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="s-top">
+        <div class="s-icon">🎨</div>
+        <div class="s-num">01</div>
+      </div>
+      <div class="s-title">Brand Identity</div>
+      <p class="s-desc">Logos, visual systems, and brand guidelines that make you instantly recognizable and impossible to ignore.</p>
+      <div class="s-tags"><span class="s-tag">Logo Design</span><span class="s-tag">Style Guide</span><span class="s-tag">Typography</span></div>
+    </div>
+    <div class="service-card featured fade-up" style="transition-delay:0.1s">
+      <div class="s-top">
+        <div class="s-icon">💻</div>
+        <div class="s-num">02</div>
+      </div>
+      <div class="s-title">Web Design & Dev</div>
+      <p class="s-desc">Fast, responsive, conversion-optimized websites and web apps built with modern tech and beautiful code.</p>
+      <div class="s-tags"><span class="s-tag">UI Design</span><span class="s-tag">React/Next.js</span><span class="s-tag">Webflow</span></div>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.2s">
+      <div class="s-top">
+        <div class="s-icon">📱</div>
+        <div class="s-num">03</div>
+      </div>
+      <div class="s-title">UX & Product Design</div>
+      <p class="s-desc">User research, wireframes, and polished product interfaces that delight users and reduce churn.</p>
+      <div class="s-tags"><span class="s-tag">User Research</span><span class="s-tag">Wireframing</span><span class="s-tag">Prototyping</span></div>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.1s">
+      <div class="s-top">
+        <div class="s-icon">✨</div>
+        <div class="s-num">04</div>
+      </div>
+      <div class="s-title">Motion & Animation</div>
+      <p class="s-desc">Scroll-triggered animations, interactive micro-interactions, and video assets that bring your brand to life.</p>
+      <div class="s-tags"><span class="s-tag">After Effects</span><span class="s-tag">Lottie</span><span class="s-tag">GSAP</span></div>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.2s">
+      <div class="s-top">
+        <div class="s-icon">📈</div>
+        <div class="s-num">05</div>
+      </div>
+      <div class="s-title">Digital Strategy</div>
+      <p class="s-desc">Market positioning, competitor analysis, and go-to-market strategies backed by real data and industry insight.</p>
+      <div class="s-tags"><span class="s-tag">CRO</span><span class="s-tag">SEO</span><span class="s-tag">Analytics</span></div>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.3s">
+      <div class="s-top">
+        <div class="s-icon">🛒</div>
+        <div class="s-num">06</div>
+      </div>
+      <div class="s-title">eCommerce</div>
+      <p class="s-desc">Shopify and custom eCommerce storefronts designed to convert browsers into buyers at every step.</p>
+      <div class="s-tags"><span class="s-tag">Shopify</span><span class="s-tag">Conversion</span><span class="s-tag">Checkout UX</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-title">From idea to<br>launched in weeks</h2>
+  <div class="process-grid">
+    <div class="process-steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <div class="step-title">Discovery & Strategy</div>
+          <p class="step-desc">We learn your business, your users, and your goals. We ask the tough questions so the work hits right.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <div class="step-title">Design & Prototyping</div>
+          <p class="step-desc">Wireframes, moodboards, and high-fidelity prototypes — you see and feel the product before a line of code is written.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <div class="step-title">Build & Develop</div>
+          <p class="step-desc">Clean, performant code. Pixel-perfect implementation. Thorough QA across devices and browsers.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <div class="step-title">Launch & Grow</div>
+          <p class="step-desc">We don't disappear at launch. Ongoing support, performance monitoring, and iterative improvements.</p>
+        </div>
+      </div>
+    </div>
+    <div class="process-visual fade-up">
+      <div class="pv-label">Results we deliver</div>
+      <div class="pv-title">Design that works as hard as you <em>do.</em></div>
+      <p style="font-size:0.9rem; color:rgba(245,244,240,0.55); line-height:1.7; font-weight:300;">Our process is built around one thing: measurable outcomes. Every decision — from typography to tech stack — is made with your growth in mind.</p>
+      <div class="pv-metrics">
+        <div class="pv-metric">
+          <div class="pv-metric-num">3.4×</div>
+          <div class="pv-metric-lbl">Avg. conversion uplift</div>
+        </div>
+        <div class="pv-metric">
+          <div class="pv-metric-num">2 wk</div>
+          <div class="pv-metric-lbl">Avg. design turnaround</div>
+        </div>
+        <div class="pv-metric">
+          <div class="pv-metric-num">99%</div>
+          <div class="pv-metric-lbl">On-time delivery</div>
+        </div>
+        <div class="pv-metric">
+          <div class="pv-metric-num">8 yr</div>
+          <div class="pv-metric-lbl">Combined experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Projects we're proud of</h2>
+    </div>
+    <a href="#cta" class="btn-secondary">View all projects</a>
+  </div>
+  <div class="work-grid">
+    <div class="work-card fade-up">
+      <div class="work-thumb wt1">
+        <div class="work-thumb-deco">⚡</div>
+        <div class="work-info">
+          <div class="work-cat">Brand + Web</div>
+          <div class="work-name">Voltex Energy Platform</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Full rebrand and web platform for a clean energy startup. 3× increase in demo requests within 60 days of launch.</p>
+        <div class="work-tags"><span class="work-tag">Brand Identity</span><span class="work-tag">Web Design</span><span class="work-tag">React</span></div>
+      </div>
+    </div>
+    <div class="work-card fade-up" style="transition-delay:0.1s">
+      <div class="work-thumb wt2">
+        <div class="work-thumb-deco">🛍️</div>
+        <div class="work-info">
+          <div class="work-cat">eCommerce</div>
+          <div class="work-name">Arca Fashion</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Shopify redesign that lifted revenue by 190% in the first quarter.</p>
+        <div class="work-tags"><span class="work-tag">Shopify</span><span class="work-tag">UX</span></div>
+      </div>
+    </div>
+    <div class="work-card fade-up" style="transition-delay:0.15s">
+      <div class="work-thumb wt3">
+        <div class="work-thumb-deco">🌿</div>
+        <div class="work-info">
+          <div class="work-cat">Product Design</div>
+          <div class="work-name">Verdant App</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Mobile-first wellness app with 4.8★ App Store rating.</p>
+        <div class="work-tags"><span class="work-tag">iOS</span><span class="work-tag">Figma</span></div>
+      </div>
+    </div>
+    <div class="work-card fade-up" style="transition-delay:0.2s">
+      <div class="work-thumb wt4">
+        <div class="work-thumb-deco">🔷</div>
+        <div class="work-info">
+          <div class="work-cat">SaaS</div>
+          <div class="work-name">Prism Analytics</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Dashboard and data visualization redesign for a B2B SaaS — reduced churn by 22%.</p>
+        <div class="work-tags"><span class="work-tag">Dashboard</span><span class="work-tag">Data Viz</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client Love</div>
+  <h2 class="section-title">They said it,<br>not us</h2>
+  <div class="testimonials-grid">
+    <div class="tcard big fade-up">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Design Clava didn't just redesign our website — they reframed how we see our entire brand. The work was exceptional and the team felt like true partners throughout. Highly recommend to any company that's serious about growth."</p>
+      <div class="t-author">
+        <div class="t-avatar av4">SK</div>
+        <div>
+          <div class="t-name">Sarah Kim</div>
+          <div class="t-role">CEO, Voltex Energy</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard fade-up" style="transition-delay:0.1s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Fast, communicative, and incredibly talented. Our conversion rate jumped significantly within weeks."</p>
+      <div class="t-author">
+        <div class="t-avatar av2">MR</div>
+        <div>
+          <div class="t-name">Marco Rivera</div>
+          <div class="t-role">Founder, Arca Fashion</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard fade-up" style="transition-delay:0.15s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The attention to detail is unmatched. Every pixel was considered. We've gotten so many compliments on the new brand."</p>
+      <div class="t-author">
+        <div class="t-avatar av1">JP</div>
+        <div>
+          <div class="t-name">Juno Park</div>
+          <div class="t-role">CMO, Verdant</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard fade-up" style="transition-delay:0.2s">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Working with Design Clava was a no-brainer. Delivered on time, on budget, and beyond expectations."</p>
+      <div class="t-author">
+        <div class="t-avatar av3">TN</div>
+        <div>
+          <div class="t-name">Tom Nguyen</div>
+          <div class="t-role">CTO, Prism Analytics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header">
+    <div class="section-label">Pricing Plans</div>
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-sub">No surprises. Pick the plan that fits your goals — upgrade or downgrade any time.</p>
+    <div class="pricing-toggle">
+      <button class="toggle-btn active" onclick="setFreq('yearly',this)">Yearly</button>
+      <button class="toggle-btn" onclick="setFreq('monthly',this)">Monthly</button>
+    </div>
+  </div>
+  <div class="pricing-grid">
+
+    <!-- BASIC -->
+    <div class="pcard fade-up">
+      <div class="pcard-plan">Basic</div>
+      <div class="pcard-price">
+        <span class="price-currency">₹</span>
+        <span class="price-amount" id="basic-price">5,000</span>
+        <span class="price-period" id="basic-period">&nbsp;/ year</span>
+      </div>
+      <p class="pcard-desc">Perfect for startups and small businesses looking for a solid digital foundation.</p>
+      <div class="pcard-divider"></div>
+      <ul class="pcard-features">
+        <li><span class="feat-check"></span>1 Landing Page Design</li>
+        <li><span class="feat-check"></span>Brand Color Palette</li>
+        <li><span class="feat-check"></span>Logo (2 concepts)</li>
+        <li><span class="feat-check"></span>Mobile Responsive</li>
+        <li><span class="feat-check"></span>3 Months Support</li>
+        <li><span class="feat-x"></span><span style="opacity:0.45">Custom Animations</span></li>
+        <li><span class="feat-x"></span><span style="opacity:0.45">eCommerce Setup</span></li>
+        <li><span class="feat-x"></span><span style="opacity:0.45">Priority Support</span></li>
+      </ul>
+      <a href="#cta" class="pcard-btn pcard-btn-outline">Get Started →</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pcard popular fade-up" style="transition-delay:0.1s">
+      <div class="popular-badge">Most Popular</div>
+      <div class="pcard-plan">Premium</div>
+      <div class="pcard-price">
+        <span class="price-currency">₹</span>
+        <span class="price-amount" id="premium-price">10,000</span>
+        <span class="price-period" id="premium-period">&nbsp;/ year</span>
+      </div>
+      <p class="pcard-desc">For growing businesses that need a full digital presence and ongoing design support.</p>
+      <div class="pcard-divider"></div>
+      <ul class="pcard-features">
+        <li><span class="feat-check"></span>Up to 5 Pages</li>
+        <li><span class="feat-check"></span>Full Brand Identity System</li>
+        <li><span class="feat-check"></span>Logo (5 concepts)</li>
+        <li><span class="feat-check"></span>Mobile Responsive</li>
+        <li><span class="feat-check"></span>Custom Animations</li>
+        <li><span class="feat-check"></span>SEO Optimization</li>
+        <li><span class="feat-check"></span>6 Months Support</li>
+        <li><span class="feat-x"></span><span style="opacity:0.5">eCommerce Setup</span></li>
+      </ul>
+      <a href="#cta" class="pcard-btn pcard-btn-filled">Start Premium →</a>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div class="pcard fade-up" style="transition-delay:0.2s">
+      <div class="pcard-plan">Enterprise</div>
+      <div class="pcard-price">
+        <span class="price-currency">₹</span>
+        <span class="price-amount" id="enterprise-price">24,999</span>
+        <span class="price-period" id="enterprise-period">&nbsp;/ year</span>
+      </div>
+      <p class="pcard-desc">End-to-end digital transformation for established brands with complex needs.</p>
+      <div class="pcard-divider"></div>
+      <ul class="pcard-features">
+        <li><span class="feat-check"></span>Unlimited Pages</li>
+        <li><span class="feat-check"></span>Full Brand Identity System</li>
+        <li><span class="feat-check"></span>Logo + Motion Logo</li>
+        <li><span class="feat-check"></span>eCommerce Setup</li>
+        <li><span class="feat-check"></span>Custom Animations</li>
+        <li><span class="feat-check"></span>Advanced SEO</li>
+        <li><span class="feat-check"></span>12 Months Priority Support</li>
+        <li><span class="feat-check"></span>Dedicated Account Manager</li>
+      </ul>
+      <a href="#cta" class="pcard-btn pcard-btn-outline">Contact Us →</a>
+    </div>
+
+  </div>
+  <p class="pricing-note">All plans include a free discovery call. GST applicable. Need something custom? <a href="#cta" style="color:var(--ink); font-weight:600; text-decoration:underline;">Let's talk.</a></p>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner fade-up">
+    <div class="cta-label">Ready to grow?</div>
+    <h2 class="cta-title">Let's build something remarkable together</h2>
+    <p class="cta-sub">Tell us about your project. We'll get back to you within 24 hours with a plan and a proposal.</p>
+    <div class="cta-actions">
+      <a href="mailto:hello@designclava.com" class="btn-light">Start a Conversation →</a>
+      <a href="#work" class="btn-ghost">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#">Design Clava</a>
+      <p class="footer-desc">A digital service studio specializing in brand identity, web design, and product experiences that drive real results.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Brand Identity</a></li>
+        <li><a href="#services">Web Design</a></li>
+        <li><a href="#services">UX Design</a></li>
+        <li><a href="#services">Motion</a></li>
+        <li><a href="#services">eCommerce</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@designclava.com">hello@designclava.com</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Design Clava. All rights reserved.</span>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" title="Twitter" style="color:rgba(245,244,240,0.6); text-decoration:none;">𝕏</a>
+      <a class="social-btn" href="#" title="LinkedIn" style="color:rgba(245,244,240,0.6); text-decoration:none;">in</a>
+      <a class="social-btn" href="#" title="Instagram" style="color:rgba(245,244,240,0.6); text-decoration:none;">ig</a>
+      <a class="social-btn" href="#" title="Dribbble" style="color:rgba(245,244,240,0.6); text-decoration:none;">dr</a>
+    </div>
+    <span>Built with love by Design Clava ✦</span>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+  });
+
+  const prices = {
+    yearly:  { basic: '5,000', premium: '10,000', enterprise: '24,999', period: '/ year' },
+    monthly: { basic: '499',   premium: '999',    enterprise: '2,499',  period: '/ month' }
+  };
+  function setFreq(freq, btn) {
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = prices[freq];
+    document.getElementById('basic-price').textContent = p.basic;
+    document.getElementById('premium-price').textContent = p.premium;
+    document.getElementById('enterprise-price').textContent = p.enterprise;
+    ['basic','premium','enterprise'].forEach(k => {
+      document.getElementById(k+'-period').textContent = '\u00a0' + p.period;
+    });
+  }
+</script>
+</body>
+</html>
